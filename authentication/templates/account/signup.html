@@ -1,0 +1,23 @@
+{% load socialaccount %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+
+<hr>
+
+<h2>Or sign up with Google</h2>
+{% get_providers as socialaccount_providers %}
+{% if socialaccount_providers %}
+    {% for provider in socialaccount_providers %}
+        {% if provider.id == "google" %}
+            <a href="{% provider_login_url "google" %}" class="btn btn-danger">
+                <i class="fab fa-google"></i> Sign Up with Google
+            </a>
+        {% endif %}
+    {% endfor %}
+{% else %}
+    <p>No social providers configured</p>
+{% endif %}
